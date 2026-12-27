@@ -23,7 +23,7 @@ The package installs from a **built tarball**. There is no other supported route
 
 ### Requirements
 
-- DSH Desktop whose Host is on the **0.3.0-rc.2** package line. This fork's
+- DSH Desktop whose Host is on the **0.4.0-rc.1** package line. This fork's
   development graph follows the Host it actually runs on: every
   `@deepseek-ai/dsh-*` devDependency and its `pnpm-workspace.yaml` override is
   pinned to the version the installed App ships, so `pnpm typecheck` sees the
@@ -41,14 +41,14 @@ Stable builds are published from `master`. This URL is stable across pushes —
 the release is re-cut in place, so it always points at the newest stable build:
 
 ```
-https://github.com/Castleeee/dsh-claude/releases/download/v0.1.67-fork.2/norman-else-dsh-claude-0.1.67-fork.2.tgz
+https://github.com/Castleeee/dsh-claude/releases/download/v0.1.67-fork.3/norman-else-dsh-claude-0.1.67-fork.3.tgz
 ```
 
 Paste it into Desktop's plugin manager, or install it from a terminal with pnpm
 in the profile directory:
 
 ```sh
-cd ~/.dsh/profiles/desktop && pnpm add https://github.com/Castleeee/dsh-claude/releases/download/v0.1.67-fork.2/norman-else-dsh-claude-0.1.67-fork.2.tgz
+cd ~/.dsh/profiles/desktop && pnpm add https://github.com/Castleeee/dsh-claude/releases/download/v0.1.67-fork.3/norman-else-dsh-claude-0.1.67-fork.3.tgz
 ```
 
 `dsh plugin --profile desktop …` cannot do this: the CLI rejects every command
@@ -58,7 +58,7 @@ exclusively by the Electron application`).
 ### Install a tarball file you were given
 
 ```sh
-cd ~/.dsh/profiles/desktop && pnpm add /absolute/path/to/norman-else-dsh-claude-0.1.67-fork.2.tgz
+cd ~/.dsh/profiles/desktop && pnpm add /absolute/path/to/norman-else-dsh-claude-0.1.67-fork.3.tgz
 ```
 
 Quit Desktop completely, reopen it, then create a conversation and select
@@ -73,7 +73,7 @@ cd dsh-claude
 pnpm install --frozen-lockfile
 pnpm check                                   # typecheck + test + build, writes lib/
 pnpm pack --pack-destination .
-cd ~/.dsh/profiles/desktop && pnpm add "$OLDPWD/norman-else-dsh-claude-0.1.67-fork.2.tgz"
+cd ~/.dsh/profiles/desktop && pnpm add "$OLDPWD/norman-else-dsh-claude-0.1.67-fork.3.tgz"
 ```
 
 Then quit Desktop completely, reopen it, and select **Claude** in a new

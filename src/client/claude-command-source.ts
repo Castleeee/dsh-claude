@@ -1,4 +1,5 @@
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'
 import type {
   ClientSessionContext,
   CommandClaim,
@@ -6,7 +7,7 @@ import type {
   InputTriggerPick,
   InputTriggerSource,
   PickOutcome,
-} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+} from '@deepseek-ai/dsh-client-input-trigger/client'
 import type { ClaudeCommandView } from '../command-bridge.ts'
 import type { ClaudeProjectionStore } from './projection.ts'
 
@@ -92,7 +93,9 @@ export async function submitClaudeCommand(
   command: ClaudeCommandView,
   args: string,
 ): Promise<{ kind: 'success' | 'error'; text?: string }> {
-  const sessionCtx = ctx.sessions.scope(session.sessionId)
+  // 0.4's host `dsh-session` declaration also augments Context.sessions as its
+  // server-side SessionStore; the Client face is ISessions.
+  const sessionCtx = (ctx.sessions as unknown as ISessions).scope(session.sessionId)
   if (sessionCtx === undefined) return { kind: 'error', text: 'Claude session is unavailable' }
   const scoped = ctx.extend(sessionCtx)
   const line = `/${command.claudeName}${args.length === 0 ? '' : ` ${args}`}`

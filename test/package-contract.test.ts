@@ -49,21 +49,21 @@ describe('published package contract', () => {
     const dshPeers = Object.entries(packageJson.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
     expect(dshPeers.length).toBeGreaterThan(0)
     for (const [name, range] of dshPeers) {
-      expect(range, name).toBe('>=0.3.0-rc.2')
+      expect(range, name).toBe('>=0.4.0-rc.1')
     }
-    expect(packageJson.peerDependencies['@deepseek-ai/dsh-agent-preset-registry']).toBe('>=0.3.0-rc.2')
+    expect(packageJson.peerDependencies['@deepseek-ai/dsh-agent-preset-registry']).toBe('>=0.4.0-rc.1')
     expect(dshDevelopmentVersions.length).toBeGreaterThan(0)
     // The development graph is the line the installed Host ships, so
     // `pnpm typecheck` sees the API this plugin is actually loaded against.
-    expect(new Set(dshDevelopmentVersions)).toEqual(new Set(['0.3.0-rc.2']))
-    expect(workspace).toContain("'@deepseek-ai/dsh-*': 0.3.0-rc.2")
+    expect(new Set(dshDevelopmentVersions)).toEqual(new Set(['0.4.0-rc.1']))
+    expect(workspace).toContain("'@deepseek-ai/dsh-*': 0.4.0-rc.1")
     expect(host).toContain("'attachments'")
     expect(host).toContain('ctx.attachments')
   })
 
   it('documents the Host line the fork targets, not a superseded one', async () => {
     const readme = await readFile(join(root, 'README.md'), 'utf8')
-    expect(readme).toContain('**0.3.0-rc.2** package line')
+    expect(readme).toContain('**0.4.0-rc.1** package line')
     expect(readme).not.toContain('0.1.36')
     expect(readme).not.toContain('0.1.57')
   })
@@ -118,7 +118,7 @@ describe('published package contract', () => {
   it('injects every remote service the client reads', async () => {
     const client = await readFile(join(root, 'src/client/index.tsx'), 'utf8')
     const declared = /export const inject = \[([^\]]*)\]/u.exec(client)?.[1] ?? ''
-    const reads = new Set([...client.matchAll(/\bremote\??\.(\w+)/gu)].map(match => `remote.${match[1]}`))
+    const reads = new Set([...client.matchAll(/\bremote\??\.(\w+)/gu)].map(match => `remote:${match[1]}`))
     expect(reads.size).toBeGreaterThan(0)
     for (const service of reads) expect(declared).toContain(`'${service}'`)
   })

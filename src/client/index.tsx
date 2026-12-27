@@ -11,7 +11,7 @@ type SessionScope = NonNullable<ReturnType<ISessions['scope']>>
 import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
-import type {} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import type {} from '@deepseek-ai/dsh-client-input-trigger/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
@@ -95,7 +95,7 @@ interface AgentPresetRemote {
 interface RemoteFace {
   agentPresets: AgentPresetRemote
   /** Host `dsh-api-workspace-files`; absent when the bundle leaves it out. */
-  workspaceFiles?: { stat(sessionId: string, path: string, signal?: AbortSignal): Promise<{ ok: boolean }> }
+  workspaceFiles?: { stat(sessionId: string, location: { path: string }, signal?: AbortSignal): Promise<{ ok: boolean }> }
 }
 
 declare module '@deepseek-ai/dsh-client-ui-slots/client' {
@@ -106,7 +106,7 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 
 export const name = 'dsh-claude-client'
 
-export const inject = ['slots', 'locale', 'remote', 'remote.agentPresets', 'remote.workspaceFiles', 'sessions', 'uiSession', 'uiConversation', 'workspaces', 'inputTriggers', 'conversation', 'connection', 'sidebarRight', 'sidebarRightTabs']
+export const inject = ['slots', 'locale', 'remote', 'remote:agentPresets', 'remote:workspaceFiles', 'sessions', 'uiSession', 'uiConversation', 'workspaces', 'inputTriggers', 'conversation', 'connection', 'sidebarRight', 'sidebarRightTabs']
 
 /** Resolve one session's composer facade.
  *
@@ -257,7 +257,19 @@ export function apply(ctx: Context): void {
     let source = fileSources.get(sessionId)
     if (source === undefined) {
       source = {
-        exists: cachedExists(async path => (await workspaceFiles.stat(sessionId, path)).ok),
+        exists: cachedExists(async path => {
+          // 0.4 Workspace Files takes explicit WorkspaceLocation coordinates:
+          // an absolute path (relative mentions resolve against the Session's
+          // working directory) and an optional hostId.
+          const absolute = path.startsWith('/') || /^[A-Za-z]:[\\/]/u.test(path)
+            ? path
+            : (() => {
+                const cwd = sessions?.binding(sessionId as SessionId)?.session.workingDirectory()
+                return cwd === undefined ? undefined : `${cwd.replace(/[\\/]+$/u, '')}/${path.replace(/^\.\//u, '')}`
+              })()
+          if (absolute === undefined) return false
+          return (await workspaceFiles.stat(sessionId, { path: absolute })).ok
+        }),
         open: (path, line) => ctx.sidebarRight.openResourceIn(
           sessionId as SessionId,
           sessionFileAddress(sessionId, path),

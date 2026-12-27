@@ -55,9 +55,9 @@ describe('withSystemProxy', () => {
   }
 
   it('adds the system proxy to a child that has none', () => {
-    vi.stubEnv('HTTPS_PROXY', '')
-    vi.stubEnv('HTTP_PROXY', '')
-    vi.stubEnv('ALL_PROXY', '')
+    // hasProxyEnv matches names case-insensitively, so clear the lowercase
+    // spellings a developer shell commonly exports as well.
+    for (const name of ['HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY', 'https_proxy', 'http_proxy', 'all_proxy']) vi.stubEnv(name, '')
     const { runtime, specs } = recording()
     withSystemProxy(runtime, () => parseWindowsInternetSettings(REG)).spawn(spec({ FOO: '1' }))
     expect(specs[0]!.env).toMatchObject({ FOO: '1', HTTPS_PROXY: 'http://127.0.0.1:7890' })

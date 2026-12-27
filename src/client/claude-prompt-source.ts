@@ -1,4 +1,4 @@
-import type { InputTriggerCandidate, InputTriggerPick, InputTriggerSource, PickOutcome } from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import type { InputTriggerCandidate, InputTriggerPick, InputTriggerSource, PickOutcome } from '@deepseek-ai/dsh-client-input-trigger/client'
 import type { ClaudePromptView } from '../prompts.ts'
 import { claudePrompts } from './prompt-api.ts'
 

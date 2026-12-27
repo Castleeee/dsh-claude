@@ -90,7 +90,7 @@ jobs:
             echo
             echo '## Requirements'
             echo
-            echo '- DSH Desktop whose Host is on the **0.3.0-rc.2** package line.'
+            echo '- DSH Desktop whose Host is on the **0.4.0-rc.1** package line.'
             echo '- A local Claude Code CLI that is already authenticated.'
             echo
             echo '> **Install this tarball; do not `link:` a checkout.** A link'

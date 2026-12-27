@@ -6,7 +6,7 @@
 ```
 ① 自身（这个 fork）      master=稳定 / feature/latest=开发      → 版本 0.1.64-fork.N
 ② 上游 dsh-claude        upstream/master                        → 全量 merge，绝不 cherry-pick
-③ DSH Host（App）        0.3.0-rc.2                              → 同步 78 个 devDep + override + 断言
+③ DSH Host（App）        0.4.0-rc.1                              → 同步 78 个 devDep + override + 断言
 ④ Claude Code CLI        2.1.292（夹具停在 2.1.283）            → 抓 lineup 夹具 + 处理漂移
 ```
 
