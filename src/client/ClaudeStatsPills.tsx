@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { IconDatabaseOutlineMedium, IconGaugeOutlineMedium } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconDatabaseOutlineMedium, IconGaugeOutlineMedium } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'
 import { claudeSessionStats, formatCacheHitPercent, formatExactTokens, formatSeconds, formatTokens, formatTokensPerSecond, type ClaudeSessionStats } from './claude-session-stats.ts'

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeClientProjection } from './projection.ts'
 import * as styles from './styles.ts'
 

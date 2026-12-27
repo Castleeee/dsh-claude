@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { IconCloseOutlineRegular, useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconCloseOutlineRegular, useDismissOnOutsidePointer } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeActivityEvent } from '../events.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'
@@ -256,7 +256,7 @@ export function ClaudePlanPanel({ useClaudeProjection, t, sessionId, closeDetail
   })
   return (
     <div className={styles.detailsCardClass} style={styles.tasksPanel}>
-      <style data-dsh-claude-panel-icon-styles>{styles.detailsCardCss}{styles.panelIconButtonCss}{PICKER_CSS}</style>
+      <style data-dsh-claude-panel-icon-styles>{styles.detailsCardCss + styles.panelIconButtonCss + PICKER_CSS}</style>
       <div style={styles.tasksHeader}>
         {/* Title and state read as one phrase — "Plan · awaiting approval" —
             so they share the left end. The right end is the control group. */}

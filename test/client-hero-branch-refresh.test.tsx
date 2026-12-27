@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { act } from 'react-dom/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('@deepseek-ai/dsh-client-ui-primitives', async () => {
+vi.mock('@deepseek-ai/dsh-client-ui-primitives/client', async () => {
   const { cloneElement } = await import('react')
   return {
     IconBranchOutlineRegular: () => <svg data-icon="branch" />,

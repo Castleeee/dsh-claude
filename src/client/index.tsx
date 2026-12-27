@@ -13,7 +13,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-session/client'
 import type {} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import { claudeActivityStepDefinition, claudeTurnDefinition } from './conversation-sidecar.ts'
 import { ClaudeActivityTail, setClaudeActivityTailBridge, type ClaudeActivityTailInjected } from './ClaudeActivityTail.tsx'
@@ -59,7 +59,7 @@ import { en, zh, type ClaudeCodeSettingsKey } from './locales.ts'
 import { mainSessionId } from './main-session.ts'
 import { releaseAfterSubmission, retainForHandoff } from './session-handoff.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface SlotMap {
     'shell.overlay': { kind: 'list'; scope: 'root' }
   }
@@ -98,7 +98,7 @@ interface RemoteFace {
   workspaceFiles?: { stat(sessionId: string, path: string, signal?: AbortSignal): Promise<{ ok: boolean }> }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'settings.claude-code': ClaudeCodeSettingsKey
   }

@@ -20,7 +20,7 @@ interface DiffCardLabels {
   unwrapLabel: string
 }
 
-vi.mock('@deepseek-ai/dsh-client-ui-primitives', () => ({
+vi.mock('@deepseek-ai/dsh-client-ui-primitives/client', () => ({
   // Reads every label the 0.1.7 card reads, in the same during-render way.
   DiffBlock: ({ labels }: { labels: DiffCardLabels }) => (
     <div data-diff="">{[

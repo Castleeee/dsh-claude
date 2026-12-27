@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { askAboutSelection, type AskProgress } from './ask-api.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import { ClaudeMarkdown, useClaudeMarkdownLabels } from './markdown-labels.tsx'
@@ -179,7 +179,7 @@ export function ClaudeSelectionAsk({ t, currentSessionId, ownsSession, insertInt
   const [side, setSide] = useState<PopupSide>('below')
   const popupRef = useRef<HTMLDivElement>(null)
   const toolbarRef = useRef<HTMLDivElement>(null)
-  const controller = useRef<AbortController>()
+  const controller = useRef<AbortController | undefined>(undefined)
   const openRef = useRef(false)
   openRef.current = open
 
@@ -330,7 +330,7 @@ export function ClaudeSelectionAsk({ t, currentSessionId, ownsSession, insertInt
   const placement = popupPlacement(rect, side, viewportWidth, viewportHeight)
   return (
     <div ref={popupRef} role="dialog" aria-label={t('askTooltip')} style={{ ...styles.askPopup, ...placement }}>
-      <style data-dsh-claude-ask-styles>{styles.panelIconButtonCss}{styles.askHighlightCss}</style>
+      <style data-dsh-claude-ask-styles>{styles.panelIconButtonCss + styles.askHighlightCss}</style>
       <strong style={styles.promptSaveHeading}>{t('askTooltip')}</strong>
       <p style={styles.askQuote}>{selection.text}</p>
       {phase === 'idle' ? (

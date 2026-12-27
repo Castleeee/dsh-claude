@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { createRoot, type Root } from 'react-dom/client'
-import { act, Simulate } from 'react-dom/test-utils'
+import { act } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ClaudeDiffPanel } from '../src/client/ClaudeDiffPanel.tsx'
 import { EMPTY_CLAUDE_PROJECTION, type ClaudeClientProjection } from '../src/client/projection.ts'
@@ -317,7 +317,10 @@ describe('commit action dialogs', () => {
     const input = dialog.querySelector('textarea')!
     const submit = [...dialog.querySelectorAll('button')].find(button => button.textContent === en.diffCommit)!
     expect(submit.disabled).toBe(true)
-    act(() => { input.value = 'My own summary'; Simulate.change(input) })
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(input, 'My own summary')
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
     expect(submit.disabled).toBe(false)
     await act(async () => { finish('Generated summary') })
     expect(input.value).toBe('My own summary')

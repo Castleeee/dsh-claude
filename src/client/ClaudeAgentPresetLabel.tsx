@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { IconAgentPresetOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconAgentPresetOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { CLAUDE_CODE_PRESET_ID } from '../constants.ts'
 import { claudeMarkUrl } from './claude-mark.ts'
 import { presetDisplayText, type AgentPresetRow, type HostTranslate } from './agent-preset-roster.ts'

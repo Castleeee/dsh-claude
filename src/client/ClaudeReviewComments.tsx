@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { HoverCard } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { HoverCard } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ReviewComment } from '../review-comments.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'

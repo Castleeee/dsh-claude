@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Modal, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { isRewound, type ClaudeRewindRange } from '../rewind.ts'
 import { EMPTY_CLAUDE_PROJECTION, type ClaudeClientProjection } from './projection.ts'
 import {

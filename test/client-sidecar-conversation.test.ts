@@ -74,12 +74,12 @@ async function loadConversationNodeAssembler(): Promise<typeof ConversationNodeA
   // added `zod` to it (the draft schema).
   const dependencies: Record<string, unknown> = {
     '@deepseek-ai/cordis': { Service: EmptyService, Context: EmptyContext },
-    '@deepseek-ai/dsh-client-ui-slots': { SlotCore: EmptySlotCore },
+    '@deepseek-ai/dsh-client-ui-slots/client': { SlotCore: EmptySlotCore },
     'react': await import('react'),
     'react-dom': await import('react-dom'),
     'react/jsx-runtime': await import('react/jsx-runtime'),
     '@deepseek-ai/dsh-client-store': await import('@deepseek-ai/dsh-client-store'),
-    '@deepseek-ai/dsh-client-ui-primitives': await import('@deepseek-ai/dsh-client-ui-primitives'),
+    '@deepseek-ai/dsh-client-ui-primitives/client': await import('@deepseek-ai/dsh-client-ui-primitives/client'),
     'zod': await import('zod'),
   }
   Object.assign(globalThis, {

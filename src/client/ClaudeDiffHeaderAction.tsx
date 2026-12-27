@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeClientProjection } from './projection.ts'
 import type { PanelOpenSource } from './panel-open-store.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'

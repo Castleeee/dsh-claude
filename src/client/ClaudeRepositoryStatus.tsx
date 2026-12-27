@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { IconChevronDownOutlineRegular, Menu, Modal, Tooltip, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconChevronDownOutlineRegular, Menu, Modal, Tooltip, type MenuEntry } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { RepositoryMergeMethod } from '../repository-actions.ts'
 import type { RepositoryPullRequestStatus, RepositoryStatus } from '../repository-status.ts'
 import { executeRepositoryAction, loadRepositoryActionPreview } from './repository-action-api.ts'
@@ -146,7 +146,7 @@ export function PullRequestHoverCard({ repository, t }: { repository: Repository
 
 function PullRequestLink({ repository, t }: { repository: RepositoryStatus; t: ClaudeRepositoryStatusInjected['t'] }) {
   const [hovered, setHovered] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>()
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const pullRequest = repository.pullRequest
   const open = (): void => {
     if (closeTimer.current !== undefined) clearTimeout(closeTimer.current)
@@ -278,7 +278,7 @@ export function FailingChecksControl({ sessionId, repository, root, t, submitPro
   const [checks, setChecks] = useState<readonly FailingCheck[]>([])
   const [error, setError] = useState<string>()
   const frameRef = useRef<HTMLSpanElement>(null)
-  const controller = useRef<AbortController>()
+  const controller = useRef<AbortController | undefined>(undefined)
   useEffect(() => () => controller.current?.abort(), [])
   useEffect(() => {
     if (!open) return
@@ -473,7 +473,7 @@ export function UpdateBranchControl({ sessionId, repository, root, t, report, su
 }) {
   const [dialog, setDialog] = useState<UpdateDialogState>()
   const [method, setMethod] = useState<'merge' | 'rebase'>('rebase')
-  const controller = useRef<AbortController>()
+  const controller = useRef<AbortController | undefined>(undefined)
   const pullRequest = repository.pullRequest
   const base = pullRequest?.baseBranch
   const behind = repository.baseBehind ?? 0
@@ -640,7 +640,7 @@ export function MergePullRequestControl({ sessionId, repository, root, t, report
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [dialog, setDialog] = useState<MergeDialogState>()
-  const controller = useRef<AbortController>()
+  const controller = useRef<AbortController | undefined>(undefined)
   const pullRequest = repository.pullRequest
   useEffect(() => () => controller.current?.abort(), [])
   if (pullRequest === undefined || pullRequest.state !== 'open' || pullRequest.draft || repository.detached === true) return null

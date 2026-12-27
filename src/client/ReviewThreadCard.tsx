@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconRightUpOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconRightUpOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { MentionableUser, PullRequestReviewComment, PullRequestReviewThread } from './pr-feedback-api.ts'
 import { renderCommentBody } from './comment-markdown.ts'
 import { relativeAge } from './relative-age.ts'

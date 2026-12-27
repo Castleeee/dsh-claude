@@ -134,8 +134,8 @@ describe('Claude permission select', () => {
     vi.useFakeTimers()
     try {
       mount({ mode: 'plan' })
-      // React synthesises onMouseEnter from the bubbling mouseover.
-      act(() => { trigger()?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })) })
+      // React synthesises onPointerEnter from the bubbling pointerover (the Host Tooltip listens on pointer events).
+      act(() => { trigger()?.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })) })
       act(() => { vi.advanceTimersByTime(300) })
       expect(document.body.textContent).toContain(en.permissionModePlanHint)
     } finally {

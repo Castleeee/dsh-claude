@@ -7,7 +7,7 @@ import {
   IconApiOutlineRegular,
   IconThinkOutlineRegular,
   StateDot,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { ChatNodeViewProps } from '@deepseek-ai/dsh-client-ui-chat/client'
 import type { ClaudeActivityEvent, ClaudeUsage } from '../events.ts'
 import { PLAN_FEEDBACK_TITLE } from '../constants.ts'

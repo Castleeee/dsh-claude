@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeLiveProgress, ClaudeTaskInfo } from '../events.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'
@@ -76,7 +76,7 @@ function taskGlyph(status: ClaudeTaskInfo['status']): { glyph: string; style: CS
 
 export function ClaudeTaskLauncher({ turn, tasks, t, openTasks }: ClaudeTaskLauncherProps) {
   const [hovered, setHovered] = useState(false)
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>()
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const turnTasks = useMemo(() => tasksForTurn(tasks, turn), [tasks, turn])
   const summary = useMemo(() => summarizeTurnTasks(turnTasks), [turnTasks])
   const open = (): void => {

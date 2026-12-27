@@ -8,8 +8,8 @@ import {
   Modal,
   Tooltip,
   type MenuEntry,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { RepositoryActionKind, RepositoryActionPreview } from '../repository-actions.ts'
 import type { RepositoryStatus } from '../repository-status.ts'
 import type { ReviewComment, ReviewCommentSide } from '../review-comments.ts'
@@ -590,7 +590,7 @@ export function ClaudeDiffPanel({ useClaudeProjection, t, sessionId, closeDetail
   const [commentError, setCommentError] = useState<string>()
   const [localComments, setLocalComments] = useState<readonly ReviewComment[]>([])
   const [removedCommentIds, setRemovedCommentIds] = useState<ReadonlySet<string>>(() => new Set())
-  const actionController = useRef<AbortController>()
+  const actionController = useRef<AbortController | undefined>(undefined)
   const [ghThreads, setGhThreads] = useState<readonly PullRequestReviewThread[]>([])
   // Comment ages read against the moment the threads arrived, so every card in
   // one render agrees on "now" instead of drifting per re-render.
@@ -641,7 +641,7 @@ export function ClaudeDiffPanel({ useClaudeProjection, t, sessionId, closeDetail
   }, [pullNumber, root, sessionId])
   // The code container is max-content wide for horizontal scrolling; comment
   // editors size against the visible width published through this variable.
-  const diffViewportObserver = useRef<ResizeObserver>()
+  const diffViewportObserver = useRef<ResizeObserver | undefined>(undefined)
   const diffBodyRef = useCallback((element: HTMLDivElement | null) => {
     diffViewportObserver.current?.disconnect()
     diffViewportObserver.current = undefined
@@ -906,7 +906,7 @@ export function ClaudeDiffPanel({ useClaudeProjection, t, sessionId, closeDetail
   return (
     <>
       {toast}
-      <style data-dsh-claude-repository-modal-styles>{styles.detailsCardCss}{styles.diffModalCss}{styles.panelIconButtonCss}{styles.diffCommentCss}{styles.diffCommentMarkdownCss}{styles.diffRepositoryCss}</style>
+      <style data-dsh-claude-repository-modal-styles>{styles.detailsCardCss + styles.diffModalCss + styles.panelIconButtonCss + styles.diffCommentCss + styles.diffCommentMarkdownCss + styles.diffRepositoryCss}</style>
       <div className={styles.detailsCardClass} style={styles.diffPanel}>
         <header style={styles.diffHeader}>
           <div style={styles.diffHeaderTitle}>

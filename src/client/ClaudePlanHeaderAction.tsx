@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeClientProjection } from './projection.ts'
 import type { PanelOpenSource } from './panel-open-store.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
@@ -87,7 +87,7 @@ export function ClaudePlanHeaderAction({ t, sessionId, togglePlan, planOpen, use
   // A plan arrives as something the user has to decide on right now, so the
   // panel that holds it opens itself. Once per proposal: a user who closes it
   // has closed it, and only the next plan reopens the column.
-  const opened = useRef<string>()
+  const opened = useRef<string | undefined>(undefined)
   useEffect(() => {
     if (review?.state !== 'pending' || opened.current === review.toolUseId) return
     opened.current = review.toolUseId

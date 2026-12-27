@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import { MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives'
+import { useMemo, type JSX } from 'react'
+import { MarkdownText } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { CLAUDE_MARKDOWN_SCOPE, ensureClaudeMarkdownTheme } from './markdown-theme.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { FileMentions } from './file-mentions.ts'
@@ -40,7 +40,7 @@ export function useClaudeMarkdownLabels(
  *  The published primitives package still types the old `codeLabels` prop, so
  *  the new shape cannot typecheck against it — the cast is confined here rather
  *  than repeated at every call site. Drop it once the installed
- *  @deepseek-ai/dsh-client-ui-primitives matches the Desktop build. */
+ *  @deepseek-ai/dsh-client-ui-primitives/client matches the Desktop build. */
 export function ClaudeMarkdown({ text, labels, streaming, fileMentions }: {
   text: string
   labels: ClaudeMarkdownLabels

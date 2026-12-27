@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server'
 import { composeConflictsPrompt } from '../src/client/pr-feedback-api.ts'
 import { describe, expect, it, vi } from 'vitest'

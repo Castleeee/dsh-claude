@@ -6,7 +6,7 @@
  * events, giving Claude tool rows the same cards DSH-executed tools get.
  */
 import type { ToolDefinition, ToolResult } from '@deepseek-ai/dsh-tools'
-import type { ToolCallView, ToolResultView } from '@deepseek-ai/dsh-tools/presentation'
+import type { ToolCallView, ToolResultView } from '@deepseek-ai/dsh-tools'
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined

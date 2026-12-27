@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Menu, RiskConfirmation, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { Menu, RiskConfirmation, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { CLAUDE_PERMISSION_MODES, type ClaudePermissionMode } from '../permission-mode.ts'
 import type { ClaudeClientProjection } from './projection.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
@@ -130,7 +130,7 @@ export function ClaudePermissionSelect({ t, setMode, notify, useClaudeProjection
 
   return (
     <span className={styles.permissionSelectClass}>
-      <style data-dsh-claude-permission-select-styles>{styles.permissionSelectCss}{styles.permissionSelectRowCss}</style>
+      <style data-dsh-claude-permission-select-styles>{styles.permissionSelectCss + styles.permissionSelectRowCss}</style>
       <Menu
         open={open}
         items={CLAUDE_PERMISSION_MODES.map(mode => ({

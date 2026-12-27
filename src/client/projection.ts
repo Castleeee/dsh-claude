@@ -1,4 +1,4 @@
-import type { HostObservable, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import type { HostObservable, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { normalizeLiveProgress, type ClaudeActivityEvent, type ClaudeContextUsageEvent, type ClaudeLiveProgress, type ClaudeTasksEvent } from '../events.ts'
 import type { ClaudeCommandView } from '../command-bridge.ts'
 import type { RepositoryStatus } from '../repository-status.ts'
@@ -832,7 +832,7 @@ export class ClaudeProjectionStore {
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface SessionStandardProps {
     /** Plugin-owned sidecar projection for the rendered session. */
     useClaudeProjection: SnapshotSelectorHook<ClaudeClientProjection>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { IconCloseOutlineMedium } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconCloseOutlineMedium } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeActivityEvent, ClaudeTaskInfo } from '../events.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'
@@ -229,7 +229,7 @@ export function ClaudeTasksPanel({ useClaudeProjection, t, closeDetails, turn, s
   if (!projection.owned) return null
   return (
     <div className={styles.detailsCardClass} style={styles.tasksPanel}>
-      <style data-dsh-claude-panel-icon-styles>{styles.detailsCardCss}{styles.panelIconButtonCss}</style>
+      <style data-dsh-claude-panel-icon-styles>{styles.detailsCardCss + styles.panelIconButtonCss}</style>
       <div style={styles.tasksHeader}>
         <div>
           <span style={styles.tasksHeading}>{t('tasksPanelTurn')}</span>

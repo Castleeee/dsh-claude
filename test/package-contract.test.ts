@@ -49,21 +49,21 @@ describe('published package contract', () => {
     const dshPeers = Object.entries(packageJson.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
     expect(dshPeers.length).toBeGreaterThan(0)
     for (const [name, range] of dshPeers) {
-      expect(range, name).toBe('>=0.2.1-rc.2')
+      expect(range, name).toBe('>=0.3.0-rc.2')
     }
-    expect(packageJson.peerDependencies['@deepseek-ai/dsh-agent-preset-registry']).toBe('>=0.2.1-rc.2')
+    expect(packageJson.peerDependencies['@deepseek-ai/dsh-agent-preset-registry']).toBe('>=0.3.0-rc.2')
     expect(dshDevelopmentVersions.length).toBeGreaterThan(0)
     // The development graph is the line the installed Host ships, so
     // `pnpm typecheck` sees the API this plugin is actually loaded against.
-    expect(new Set(dshDevelopmentVersions)).toEqual(new Set(['0.2.1-rc.2']))
-    expect(workspace).toContain("'@deepseek-ai/dsh-*': 0.2.1-rc.2")
+    expect(new Set(dshDevelopmentVersions)).toEqual(new Set(['0.3.0-rc.2']))
+    expect(workspace).toContain("'@deepseek-ai/dsh-*': 0.3.0-rc.2")
     expect(host).toContain("'attachments'")
     expect(host).toContain('ctx.attachments')
   })
 
   it('documents the Host line the fork targets, not a superseded one', async () => {
     const readme = await readFile(join(root, 'README.md'), 'utf8')
-    expect(readme).toContain('**0.2.1-rc.2** package line')
+    expect(readme).toContain('**0.3.0-rc.2** package line')
     expect(readme).not.toContain('0.1.36')
     expect(readme).not.toContain('0.1.57')
   })
@@ -87,8 +87,8 @@ describe('published package contract', () => {
     }
 
     expect(packageJson.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-runtime')
-    expect(packageJson.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-primitives')
-    expect(packageJson.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-slots')
+    expect(packageJson.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-primitives/client')
+    expect(packageJson.dsh.client.inject).not.toContain('@deepseek-ai/dsh-client-ui-slots/client')
     expect(packageJson.dsh.client.inject).toContain('@deepseek-ai/dsh-api-session-controller')
     expect(packageJson.dsh.client.inject).toContain('@deepseek-ai/dsh-api-workspace-controller')
     expect(packageJson.dsh.client.inject).toContain('@deepseek-ai/dsh-api-remotes')

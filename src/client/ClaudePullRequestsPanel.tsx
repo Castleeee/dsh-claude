@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { RepositoryStatus } from '../repository-status.ts'
 import type { ClaudeActivityEvent } from '../events.ts'
 import { autoFixEnabled } from './auto-fix.ts'
@@ -198,7 +198,7 @@ export function ClaudePullRequestsPanel({ t, closeDetails, openSession, loadStat
   }, [cwdKey, loadStatus])
   return (
     <div className={styles.detailsCardClass} style={styles.tasksPanel}>
-      <style data-dsh-claude-overview-styles>{styles.detailsCardCss}{styles.panelIconButtonCss}</style>
+      <style data-dsh-claude-overview-styles>{styles.detailsCardCss + styles.panelIconButtonCss}</style>
       <header style={styles.tasksHeader}>
         <div>
           <span style={styles.tasksHeading}>{t('overviewTitle')}</span>

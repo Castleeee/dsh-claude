@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ClaudeTaskInfo } from '../events.ts'
 import type { ClaudeCodeSettingsKey } from './locales.ts'
 import type { ClaudeClientProjection } from './projection.ts'
@@ -51,7 +51,7 @@ export function ClaudeTeammatePanel({ t, closeDetails, taskId, useClaudeProjecti
   if (!owned) return null
   return (
     <div className={styles.detailsCardClass} style={styles.tasksPanel}>
-      <style data-dsh-claude-teammate-styles>{styles.detailsCardCss}{styles.panelIconButtonCss}{PANEL_CSS}</style>
+      <style data-dsh-claude-teammate-styles>{styles.detailsCardCss + styles.panelIconButtonCss + PANEL_CSS}</style>
       <div style={styles.tasksHeader}>
         <span style={styles.tasksHeading}>{member?.name ?? t('teammatePanelTitle')}</span>
         <button type="button" className={styles.panelIconButtonClass} aria-label={t('teammateClose')} onClick={closeDetails}>
